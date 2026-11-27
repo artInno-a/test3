@@ -55,6 +55,11 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+tasks.named('sonar') {
+    dependsOn jacocoTestReport // Гарантировать наличие XML-отчета перед анализом Sonar
 }
 
 jacocoTestReport {
@@ -81,7 +86,8 @@ jacocoTestCoverageVerification {
 
 sonar {
     properties {
-        property "sonar.projectKey", "dzHmir_user-service"
-        property "sonar.organization", "dzhmir"
+        property "sonar.projectKey", "artInno-a_test3"
+        property "sonar.organization", "artinno-a"
+        property "sonar.host.url", "https://sonarcloud.io"
     }
 }
