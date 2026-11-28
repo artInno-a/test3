@@ -72,6 +72,9 @@ jobs:
           name: jacoco-report
           path: build/reports/jacoco/test/
 
+      - name: Compile classes for Sonar analysis
+        run: ./gradlew classes testClasses --max-workers=2
+
       - name: Run SonarCloud analysis
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
